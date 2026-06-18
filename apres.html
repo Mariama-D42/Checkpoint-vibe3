@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carte de prix — Corrigée</title>
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f4f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 2rem;
+    }
+
+    /* ── Composant .pricing-card ── */
+    .pricing-card {
+      width: 300px;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+      padding: 28px 24px 24px;
+      text-align: center;          /* CORRIGÉ: centré */
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    }
+
+    /* ── Badge optionnel ── */
+    .card-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: #EEEDFE;
+      color: #3C3489;
+      margin: 0 auto;
+    }
+
+    /* ── Titre ── CORRIGÉ: balise fermante </h2> correcte */
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1.2;
+    }
+
+    /* ── Prix ── */
+    .card-price {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .card-price .amount {
+      font-size: 36px;
+      font-weight: 800;
+      color: #1D9E75;             /* CORRIGÉ: couleur précise au lieu de 'green' */
+    }
+
+    .card-price .period {
+      font-size: 14px;
+      color: #888882;
+    }
+
+    /* ── Liste fonctionnalités ── */
+    .card-features {
+      list-style: none;
+      padding: 0;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .card-features li {
+      padding: 10px 4px;
+      border-bottom: 1px solid #f0ede8;
+      font-size: 14px;
+      color: #444;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-features li::before {
+      content: "✓";
+      color: #1D9E75;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .card-features li:last-child {
+      border-bottom: none;
+    }
+
+    /* ── Bouton ── CORRIGÉ: cursor, border-radius, display, type */
+    .card-btn {
+      display: block;              /* CORRIGÉ: block pour pleine largeur */
+      width: 100%;
+      background: #7F77DD;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 9px;          /* CORRIGÉ: arrondi */
+      cursor: pointer;             /* CORRIGÉ: curseur main */
+      transition: background 0.2s ease, transform 0.15s ease;
+      font-family: inherit;
+      margin-top: 4px;
+    }
+
+    .card-btn:hover {
+      background: #534AB7;
+    }
+
+    .card-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ── Variantes de couleur ── */
+    .pricing-card.variant-green .card-btn  { background: #1D9E75; }
+    .pricing-card.variant-green .card-btn:hover { background: #0F6E56; }
+    .pricing-card.variant-green .card-badge { background: #E1F5EE; color: #085041; }
+    .pricing-card.variant-green .card-price .amount { color: #1D9E75; }
+    .pricing-card.variant-green .card-features li::before { color: #1D9E75; }
+
+    .pricing-card.variant-coral .card-btn  { background: #D85A30; }
+    .pricing-card.variant-coral .card-btn:hover { background: #993C1D; }
+    .pricing-card.variant-coral .card-badge { background: #FAECE7; color: #712B13; }
+    .pricing-card.variant-coral .card-price .amount { color: #D85A30; }
+    .pricing-card.variant-coral .card-features li::before { color: #D85A30; }
+
+    /* ── Carte mise en avant ── */
+    .pricing-card.featured {
+      border: 2px solid #7F77DD;
+    }
+  </style>
+</head>
+<body>
+
+  <!--
+    COMPOSANT CARD — Paramètres personnalisables :
+      data-title    : nom du forfait
+      data-price    : montant
+      data-period   : période (ex: /mois)
+      data-badge    : texte du badge (optionnel)
+      class variant : variant-green | variant-coral (défaut = violet)
+      class featured: ajoute une bordure de mise en avant
+    Le JS lit ces attributs et injecte le HTML dans chaque .pricing-card[data-title].
+  -->
+
+  <div class="pricing-card featured"
+       data-title="Forfait de base"
+       data-price="9,99 $"
+       data-period="/mois"
+       data-badge="Populaire"
+       data-features="1 Go de stockage|Assistance de base|Toutes les fonctionnalités principales"
+       data-btn="Démarrer l'essai">
+  </div>
+
+  <div class="pricing-card variant-green"
+       data-title="Forfait Pro"
+       data-price="19,99 $"
+       data-period="/mois"
+       data-badge="Recommandé"
+       data-features="50 Go de stockage|Assistance prioritaire|Toutes les fonctionnalités|Accès API"
+       data-btn="Passer au Pro">
+  </div>
+
+  <div class="pricing-card variant-coral"
+       data-title="Forfait Entreprise"
+       data-price="49,99 $"
+       data-period="/mois"
+       data-features="Stockage illimité|Assistance 24/7|Toutes les fonctionnalités|Accès API|Manager dédié"
+       data-btn="Nous contacter">
+  </div>
+
+  <script>
+    /**
+     * Composant Card — rendu automatique depuis les data-attributes.
+     * Pour ajouter une carte : créer un <div class="pricing-card" data-title="..." ...>
+     * sans rien écrire dedans, le JS s'occupe du reste.
+     */
+    function renderCards() {
+      var cards = document.querySelectorAll('.pricing-card[data-title]');
+
+      cards.forEach(function (card) {
+        var title    = card.getAttribute('data-title')    || '';
+        var price    = card.getAttribute('data-price')    || '';
+        var period   = card.getAttribute('data-period')   || '';
+        var badge    = card.getAttribute('data-badge')    || '';
+        var btnText  = card.getAttribute('data-btn')      || 'Commencer';
+        var features = (card.getAttribute('data-features') || '').split('|').filter(Boolean);
+
+        var badgeHTML = badge
+          ? '<span class="card-badge">' + badge + '</span>'
+          : '';
+
+        var featuresHTML = features.map(function (f) {
+          return '<li>' + f + '</li>';
+        }).join('');
+
+        /* CORRIGÉ: </h2> avec slash, type="button" sur le bouton */
+        card.innerHTML = [
+          badgeHTML,
+          '<h2 class="card-title">' + title + '</h2>',
+          '<div class="card-price">',
+          '  <span class="amount">' + price + '</span>',
+          '  <span class="period">' + period + '</span>',
+          '</div>',
+          '<ul class="card-features">' + featuresHTML + '</ul>',
+          '<button class="card-btn" type="button">' + btnText + '</button>'
+        ].join('');
+
+        /* Gestionnaire de clic propre (pas de onclick inline) */
+        card.querySelector('.card-btn').addEventListener('click', function () {
+          alert('Vous avez choisi : ' + title);
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', renderCards);
+  </script>
+
+</body>
+</html>
